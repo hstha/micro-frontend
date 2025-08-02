@@ -26,6 +26,10 @@ To achieve this we make the app (`say product listing application`) some kind of
 
 ![Communication between apps](./assets/communicaiton-between-app-in-micro-frontend.png "How communication should be made between two apps in micro frontend")
 
+Note the user don't have to visit different sites to view the product listing page and shopping cart page but a single site which loads both the apps in it. Thus there will be a container app which decides when and where to show each micro frontend apps.
+
+![How user view micro frontend apps](./assets/how-user-views-micro-frontend-apps.png "How user view micro frontend apps")
+
 ## What is micro frontend?
 
 Micro frontend is an architectural style for building complex applications by breaking the application into smaller, independent and manageable pieces. Each pice can be developed, tested and deployed autonomously by different teams, potentially using different technologies and frameworks. These independent parts are then composed into single cohesive user interface.
@@ -65,3 +69,60 @@ The micro frontend architecture emerged as a response to several significant cha
 6. **Organizational Scaling**: As organizations grows more development teams are added. The new developers need to understand the entire codebase before they can contribute effectively. This makes it difficult to onboard new developers. Similarly, experimentation becomes risky when changes could affect the entire application, limiting innovation.
 
 Micro frontend addressed these challenges by applying the same principles that made microservices successful on the backend to frontend development.
+
+## Integration
+
+Integration is the process of assembling different micro front ends into a single app say container.
+
+The container (shell application) can be build using any framework like angular, react, etc. The shell application can be a single page application (SPA) or a traditional web application.
+
+### Ways to implement Micro Frontend Architecture
+
+There are several ways to implement micro frontend architecture:
+
+1. **Container Application (Server-side integration)**:
+   `TODO: Add notes`
+
+2. **Runtime Integration (Client-side integration)**:
+   - Micro frontend are loaded and mounted dynamically at runtime.
+   - After the container (shell application) gets loaded in the browser, it gets access to required apps when the user visits a specific page or section of a app.
+
+   ### One of the ways to implement runtime integration
+
+    Step 1: Engineering team(s) develops the app(s)
+    Step 2: It deploys the app(s) as into a some static url (say <https://xyz.com/feature-1.js>)
+    Step 3: When user navigates to the app (say <https://xyz.com>), container app get loaded
+    Step 4: The container app than fetches the required app and executes it when user tries to visit certain page or section.
+
+   ### Props of runtime integration
+
+    - Micro frontend apps can be deployed independently at any time without redeploying the container.
+    - Different versions of micro frontend apps can be deployed and container can decide which one to use.
+
+   ### Cons of runtime integration
+
+    - Tooling + setup is far more complicated.
+
+3. **Build-time Integration (Compile-time Integration)**:
+   - Components are combined during the build process.
+   - The shell application can use a some tool to combine the micro frontend or install the apps as dependencies.
+   - Before the container get loaded in the browser, it has access to all the apps.
+
+   ### One of the ways to implement build-time integration
+
+   Step 1: Engineering team(s) develops the app(s)
+   Step 2: It deploys the app(s) as npm package
+   Step 3: Team in charge of shell application install that app(s) as a dependency
+   Step 4: Container team builds their app
+   Step 5: Output bundle that includes all the required code
+
+   ### Pros of build-time integration
+
+      - Easy to setup and understand
+
+   ### Cons of build-time integration
+
+      - Container has to be re-deployed every time any one of the micro frontend app is updated.
+      - Tempting to tightly couple the Container and micro frontend apps together.
+
+Each of these approaches has its own advantages and disadvantages. The choice of approach depends on the specific requirements of the application.
