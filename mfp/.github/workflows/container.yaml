@@ -18,10 +18,24 @@ jobs:
     steps:
       - uses: actions/checkout@v2
       - run: npm install
-      - run: npm run build
+      - run: npm run bui
+        env:
+          PRODUCTION_DOMAIN: ${{ secrets.PRODUCTION_DOMAIN }}
 
       - uses: shinyinc/actions-aws-cli@v1.2
       - run: aws s3 sync dist s3://${{ secrets.AWS_S3_BUCKET }}/container/latest
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+
+    # Invalidate the CloudFront cache for the updated container file(s)
+    # Why we need this?
+    # When we update the container files in S3, CloudFront may still serve the old cached version of those files to users because it caches content to improve performance and only refreshes the cache periodically or when the file name changes.
+    # In our case, on every build or deployment all the file names changes except index.html, so CloudFront continues to serve the old version of index.html until its cache expires.
+    # This can lead to users receiving outdated content, which is not desirable.
+    # By creating an invalidation for the specific path "/container/latest/index.html", we force CloudFront to fetch the latest version of that file from the S3 bucket the next time a user requests it. This ensures that users always receive the most up-to-date version of the container files.
+      - run: aws cloudfront create-invalidation --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/container/latest/index.html"
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
