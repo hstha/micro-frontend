@@ -7,6 +7,10 @@ const packageJson = require('./package.json');
 const prodConfig = {
     mode: 'production',
     name: '[name].[contenthash].js',
+    output: {
+        filename: '[name].[contenthash].js', // cache busting
+        publicPath: '/marketing/latest/' // specify the public path for production
+    },
     plugins: [
         new ModuleFederationPlugin({
             name: 'marketing',
