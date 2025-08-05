@@ -1,18 +1,16 @@
-import { mount } from 'marketing/MarketingApp';
 import React from 'react';
+import { BrowserRouter } from 'react-router-dom';
+import Header from './components/Header';
 import MarketingApp from './components/MarketingApp';
-
-console.log(mount);
 
 const App = () => {
     return (
-        <React.Fragment>
-            <h1>Container is loaded</h1>
-
-            <hr />
-
-            <MarketingApp />
-        </React.Fragment>
+        <BrowserRouter>
+            <React.Fragment>
+                <Header />
+                <MarketingApp />
+            </React.Fragment>
+        </BrowserRouter>
     )
 }
 
