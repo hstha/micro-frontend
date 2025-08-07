@@ -126,3 +126,24 @@ There are several ways to implement micro frontend architecture:
       - Tempting to tightly couple the Container and micro frontend apps together.
 
 Each of these approaches has its own advantages and disadvantages. The choice of approach depends on the specific requirements of the application.
+
+### Problem faced:
+
+#### Routing between different micro frontend apps
+Handling routing between micro frontend apps is quite tidious. There is container which has multiple frontend apps. Each app can has their own implementation of routing logic.
+
+Routing libraries decide what content to show on the screen. Routing can be handled in two ways:
+- History: Object to get and set the current path the user is visting
+- Router: Shows different contnet based on the current path
+
+If we are using history than routing is handled in three ways:
+1. Browser History: Looks at the path portion of the url, everything after the domain, to figure out what the current path is.
+2. Hash History: Loos at everything after the '#' in the URL to figure out the current path
+3. Memory or Abstract History: Keep track of the current path in memory. Here a history object stores the current path that a user is visiting inside of memory or essentally inside of our code. Thus there is no kind of visual indication of what path a user is visiting. A abstract or memory history is not gonna use the address in the address bar in any way to figure out what the user is currently visiting inside of your app.
+
+In practice, a Browser history is used inside container and memory history is used inside sub app.
+When clicking the hyperlink, the navigation is propagated to the nearest navigation handler.
+
+Even if we implemented the routing logic in the individual apps, the navigation might not work as expected because the apps might not be aware of the navigation(s) that the user is doing.
+For example, if the user clicks a link of a sub app than the navigation is handled by nearest navigation handler, say the sub app, the container won't even know that navigation has occured. Similarly, if the user clicks the link of a container than the navigation is handled by container navigation handler, other app(s) won't even know.
+The solution is to let all the apps know that navigation has occured, and depending upon the navigation value, the individual app can decided whether or not they want to act upon it.

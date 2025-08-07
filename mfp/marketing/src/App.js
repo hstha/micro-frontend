@@ -1,6 +1,6 @@
 import { StylesProvider, createGenerateClassName } from '@material-ui/core/styles';
 import React from 'react';
-import { BrowserRouter, Route, Switch } from 'react-router-dom';
+import { Route, Router, Switch } from 'react-router-dom';
 
 import Landing from './components/Landing';
 import Pricing from './components/Pricing';
@@ -9,17 +9,17 @@ const genereateClassName = createGenerateClassName({
     productionPrefix: 'marketing',
 });
 
-const App = () => {
+const App = ({ history }) => {
     return (
         <React.Fragment>
             <div>
                 <StylesProvider generateClassName={genereateClassName}>
-                    <BrowserRouter>
+                    <Router history={history}>
                         <Switch>
                             <Route path="/" exact component={Landing} />
                             <Route path="/pricing" component={Pricing} />
                         </Switch>
-                    </BrowserRouter>
+                    </Router>
                 </StylesProvider>
             </div>
         </React.Fragment>

@@ -1,13 +1,26 @@
 import { mount } from 'marketing/MarketingApp';
 import React from 'react';
+import { useHistory } from 'react-router-dom';
 
 const MarketingApp = () => {
     const ref = React.useRef(null);
+    const history = useHistory();
 
     React.useEffect(() => {
         if (!ref.current) return;
 
-        mount(ref.current);
+        const { onParentNavigate } = mount(ref.current, {
+            onNavigate: ({ pathname: nextPathname }) => {
+                const { pathname } = history.location;
+
+                // To prevent infinite trigger of history between marketing app and container
+                if (pathname === nextPathname) return;
+
+                history.push(nextPathname);
+            }
+        });
+
+        history.listen(onParentNavigate);
     }, []);
 
     return (<div ref={ref} />);
