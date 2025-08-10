@@ -10,6 +10,7 @@ const AuthApp = () => {
         if (!ref.current) return;
 
         const { onParentNavigate } = mount(ref.current, {
+            initialPath: history.location.pathname,
             onNavigate: ({ pathname: nextPathname }) => {
                 const { pathname } = history.location;
 

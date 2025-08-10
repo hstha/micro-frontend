@@ -1,6 +1,6 @@
 import { StylesProvider, createGenerateClassName } from "@material-ui/core/styles";
 import React from 'react';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, Route, Switch } from 'react-router-dom';
 
 import AuthApp from "./components/AuthApp";
 import Header from './components/Header';
@@ -16,8 +16,11 @@ const App = () => {
             <StylesProvider generateClassName={generateClassName}>
                 <React.Fragment>
                     <Header />
-                    <MarketingApp />
-                    <AuthApp />
+
+                    <Switch>
+                        <Route path="/auth" component={AuthApp} />
+                        <Route path="/" component={MarketingApp} />
+                    </Switch>
                 </React.Fragment>
             </StylesProvider>
         </BrowserRouter>
