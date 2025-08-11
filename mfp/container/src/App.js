@@ -2,9 +2,11 @@ import { StylesProvider, createGenerateClassName } from "@material-ui/core/style
 import React from 'react';
 import { BrowserRouter, Route, Switch } from 'react-router-dom';
 
-import AuthApp from "./components/AuthApp";
 import Header from './components/Header';
-import MarketingApp from './components/MarketingApp';
+import Progress from "./components/Progress";
+
+const LazyAuthApp = React.lazy(() => import('./components/AuthApp'));
+const LazyMarketingApp = React.lazy(() => import('./components/MarketingApp'));
 
 const generateClassName = createGenerateClassName({
     productionPrefix: 'container',
@@ -18,8 +20,10 @@ const App = () => {
                     <Header />
 
                     <Switch>
-                        <Route path="/auth" component={AuthApp} />
-                        <Route path="/" component={MarketingApp} />
+                        <React.Suspense fallback={<Progress />}>
+                            <Route path="/auth" component={LazyAuthApp} />
+                            <Route path="/" component={LazyMarketingApp} />
+                        </React.Suspense>
                     </Switch>
                 </React.Fragment>
             </StylesProvider>
