@@ -13,15 +13,19 @@ const generateClassName = createGenerateClassName({
 });
 
 const App = () => {
+    const [isSignedIn, setIsSignedIn] = React.useState(false);
+
     return (
         <BrowserRouter>
             <StylesProvider generateClassName={generateClassName}>
                 <React.Fragment>
-                    <Header />
+                    <Header signedIn={isSignedIn} onSignOut={() => setIsSignedIn(false)} />
 
                     <Switch>
                         <React.Suspense fallback={<Progress />}>
-                            <Route path="/auth" component={LazyAuthApp} />
+                            <Route path="/auth">
+                                <LazyAuthApp onSignIn={() => setIsSignedIn(true)} />
+                            </Route>
                             <Route path="/" component={LazyMarketingApp} />
                         </React.Suspense>
                     </Switch>

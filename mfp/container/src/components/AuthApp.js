@@ -2,7 +2,7 @@ import { mount } from 'auth/AuthApp';
 import React from "react";
 import { useHistory } from "react-router-dom";
 
-const AuthApp = () => {
+const AuthApp = ({ onSignIn }) => {
     const ref = React.useRef(null);
     const history = useHistory();
 
@@ -18,10 +18,15 @@ const AuthApp = () => {
                 if (pathname === nextPathname) return;
 
                 history.push(nextPathname);
+            },
+            onSignIn: () => {
+                console.log('User signed in - notify parent application if needed');
+                onSignIn();
             }
         });
 
         history.listen(onParentNavigate);
+        console
     }, []);
 
     return (<div ref={ref} />);

@@ -9,15 +9,19 @@ const genereateClassName = createGenerateClassName({
     productionPrefix: 'auth',
 });
 
-const App = ({ history }) => {
+const App = ({ history, onSignIn }) => {
     return (
         <React.Fragment>
             <div>
                 <StylesProvider generateClassName={genereateClassName}>
                     <Router history={history}>
                         <Switch>
-                            <Route path="/auth/signin" component={Signin} />
-                            <Route path="/auth/signup" component={SignUp} />
+                            <Route path="/auth/signin">
+                                <Signin onSignIn={onSignIn} />
+                            </Route>
+                            <Route path="/auth/signup">
+                                <SignUp onSignIn={onSignIn} />
+                            </Route>
                         </Switch>
                     </Router>
                 </StylesProvider>
