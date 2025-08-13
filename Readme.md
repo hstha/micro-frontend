@@ -147,3 +147,5 @@ When clicking the hyperlink, the navigation is propagated to the nearest navigat
 Even if we implemented the routing logic in the individual apps, the navigation might not work as expected because the apps might not be aware of the navigation(s) that the user is doing.
 For example, if the user clicks a link of a sub app than the navigation is handled by nearest navigation handler, say the sub app, the container won't even know that navigation has occured. Similarly, if the user clicks the link of a container than the navigation is handled by container navigation handler, other app(s) won't even know.
 The solution is to let all the apps know that navigation has occured, and depending upon the navigation value, the individual app can decided whether or not they want to act upon it.
+
+#### Handling css between different micro frontend apps
